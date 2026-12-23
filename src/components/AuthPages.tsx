@@ -1,4 +1,4 @@
-import { BookOpen, ShieldAlert } from "lucide-react";
+import { ShieldAlert } from "lucide-react";
 import type { ReactNode } from "react";
 
 export function AuthShell({ children }: { children: ReactNode }) {
@@ -6,9 +6,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
     <main className="auth-page">
       <section className="auth-panel" aria-label="Authentication">
         <div className="auth-brand">
-          <span className="brand-mark" aria-hidden="true">
-            <BookOpen size={20} />
-          </span>
+          <span className="brand-mark" aria-hidden="true" />
           <div>
             <h1>AI Reader</h1>
             <p>Private library access</p>

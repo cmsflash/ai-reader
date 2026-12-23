@@ -4,6 +4,10 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "AI Reader",
+  icons: {
+    icon: { url: "/reader.svg", type: "image/svg+xml", sizes: "any" },
+    apple: { url: "/reader-180.png", sizes: "180x180" },
+  },
   description:
     "A minimal read-it-later app with document import, progress sync, and browser TTS.",
 };

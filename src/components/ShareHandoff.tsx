@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpen, CheckCircle2 } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import { useEffect } from "react";
 import { beginShareHandoff } from "@/lib/shareHandoff";
@@ -12,7 +12,7 @@ export function ShareHandoff() {
     <main className="share-page">
       <section className="share-card" aria-live="polite">
         <div className="share-brand">
-          <BookOpen size={24} />
+          <span className="brand-mark" aria-hidden="true" />
           <span>AI Reader</span>
         </div>
         <CheckCircle2 className="share-success" size={42} />

@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpen, CheckCircle2, LoaderCircle, TriangleAlert } from "lucide-react";
+import { CheckCircle2, LoaderCircle, TriangleAlert } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 
@@ -81,7 +81,7 @@ export function ShareImport(props: ShareImportProps) {
     <main className="share-page">
       <section className="share-card" aria-live="polite">
         <div className="share-brand">
-          <BookOpen size={24} />
+          <span className="brand-mark" aria-hidden="true" />
           <span>AI Reader</span>
         </div>
         {state.kind === "importing" ? (

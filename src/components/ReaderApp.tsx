@@ -2504,9 +2504,7 @@ export function ReaderApp({ offlineShell = false }: { offlineShell?: boolean }) 
         <section className="library-panel app-surface" aria-label="Library">
           <header className="app-bar library-app-bar">
             <div className="brand-identity">
-              <div className="brand-mark" aria-hidden="true">
-                <BookOpen size={20} />
-              </div>
+              <span className="brand-mark" aria-hidden="true" />
               <div>
                 <h1>AI Reader</h1>
                 <p>
