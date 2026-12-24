@@ -1,12 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <path fill="#004d40" d="M2 15Q19 14 32 22Q45 14 62 15V52Q45 51 32 59Q19 51 2 52Z"/>
-  <path fill="#00897b" d="M2 13Q19 12 32 20Q45 12 62 13V50Q45 49 32 57Q19 49 2 50Z"/>
-  <path fill="#00695c" d="M32 20Q45 12 62 13V50Q45 49 32 57Z"/>
-  <path fill="#80cbc4" d="M6 11Q21 11 32 19Q43 11 58 11V46Q43 46 32 54Q21 46 6 46Z"/>
-  <path fill="#00796b" d="M7 6Q21 6 32 14Q43 6 57 6V43Q43 43 32 51Q21 43 7 43Z"/>
-  <path fill="#fff" d="M9 8Q22 8 32 16V49Q22 41 9 41Z"/>
-  <path fill="#e0f2f1" d="M55 8Q42 8 32 16V49Q42 41 55 41Z"/>
-  <path fill="#004d40" opacity=".14" d="M14 8.4 24 11 32 19V39L19 26 14 31Z"/>
-  <path fill="#ffb300" d="M14 8.35Q19 9 24 11.2V31L19 26 14 31Z"/>
-  <path fill="#00897b" d="M44 16Q45.5 25 53 26Q45.5 27 44 36Q42.5 27 35 26Q42.5 25 44 16Z"/>
+  <defs>
+    <path id="sheet" d="M0 0 -22-6Q-25-6.8-25-3.7V31Q-25 33-23 33.55L0 40 23 33.55Q25 33 25 31V-3.7Q25-6.8 22-6Z"/>
+    <filter id="lift" x="-30%" y="-30%" width="160%" height="175%">
+      <feGaussianBlur stdDeviation="1.1"/>
+    </filter>
+    <linearGradient id="light" x2="0.8" y2="1">
+      <stop stop-color="#fff" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(32 12)">
+    <use href="#sheet" transform="translate(0 8) scale(1.2 .98)" opacity=".25" filter="url(#lift)"/>
+    <use href="#sheet" transform="translate(0 7) scale(1.2 1)" fill="#004d49"/>
+    <use href="#sheet" transform="translate(0 5.7) scale(1.2 1)" fill="#00796b"/>
+    <use href="#sheet" transform="translate(0 5) scale(1.1 1)" opacity=".38" filter="url(#lift)"/>
+    <use href="#sheet" transform="translate(0 3) scale(1.1 1)" fill="#b2dfdb"/>
+    <use href="#sheet" transform="translate(0 2)" opacity=".32" filter="url(#lift)"/>
+    <use href="#sheet" fill="#00796b"/>
+    <use href="#sheet" y="-1" fill="#00b8a5"/>
+    <path fill="#009688" d="M0-1 22-7Q25-7.8 25-4.7V30Q25 32 23 32.55L0 39Z"/>
+    <path fill="#fff" opacity=".35" d="M-25-4.7Q-25-7.8-22-7L0-1 22-7Q25-7.8 25-4.7V-3.7Q25-6.8 22-6L0 0-22-6Q-25-6.8-25-3.7Z"/>
+    <path fill="#004d40" opacity=".23" d="M-19 17-9-3.45 0 5.55V29L-9 20-14 14Z"/>
+    <path fill="#00332c" opacity=".34" filter="url(#lift)" d="M-19-4-9-1V21L-14 15-19 19Z"/>
+    <path fill="#ffb300" d="M-19-6.18-9-3.45V20L-14 14-19 17Z"/>
+    <path fill="#ffe082" d="M-19-6.18-9-3.45V-2.45L-19-5.18Z"/>
+    <path fill="#004d40" opacity=".2" d="M4.5 16Q11.5 14.5 13 6L25 18V30Q25 32 23 32.55L20.3 33.3 13 26Q11.5 17.5 4.5 16Z"/>
+    <path fill="#fff" d="M13 6Q14.5 14.5 21.5 16Q14.5 17.5 13 26Q11.5 17.5 4.5 16Q11.5 14.5 13 6Z"/>
+    <use href="#sheet" y="-1" fill="url(#light)"/>
+  </g>
 </svg>
