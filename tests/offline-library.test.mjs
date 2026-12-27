@@ -153,6 +153,7 @@ test("cold offline library reads, reversible progress, folder creation, deletion
   };
   const media = new Map();
   let savedImageRequests = 0;
+  let rateLimitedAt = 0;
   let missingImageRequests = 0;
   globalThis.caches.open = async () => ({
     keys: async () => [...media.keys()].map((url) => ({ url })),
@@ -179,6 +180,11 @@ test("cold offline library reads, reversible progress, folder creation, deletion
     if (url.startsWith("/api/offline/articles?"))
       return Response.json({ articles: [current] });
     if (url.endsWith("/api/image?good")) {
+      if (!rateLimitedAt) {
+        rateLimitedAt = Date.now();
+        return new Response("Slow down", { status: 429, headers: { "Retry-After": "2" } });
+      }
+      assert.ok(Date.now() - rateLimitedAt >= 2000);
       savedImageRequests++;
       return new Response("image");
     }

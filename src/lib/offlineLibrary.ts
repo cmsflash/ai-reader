@@ -183,7 +183,7 @@ export function startOfflineSync() {
   };
   void navigator.storage?.persist?.().catch(() => undefined);
   run();
-  const timer = window.setInterval(run, 60000);
+  const timer = window.setInterval(() => { if (!syncing) run(); }, 60000);
   window.addEventListener("online", run);
   navigator.serviceWorker?.addEventListener("controllerchange", run);
   const offline = () => report("Offline · changes saved on this device");
@@ -195,6 +195,28 @@ export function startOfflineSync() {
     window.removeEventListener("offline", offline);
   };
 }
+// All devices share one Clerk backend budget. Space request starts even
+// when multiple workers wake after background suspension.
+let nextDownload = 0;
+async function fetchOfflineResource(url: string, valid: () => boolean) {
+  for (let attempt = 0; ; attempt++) {
+    while (Date.now() < nextDownload)
+      await new Promise(resolve => setTimeout(resolve, nextDownload - Date.now()));
+    if (!valid()) throw new Error("Session changed.");
+    nextDownload = Date.now() + 425;
+    const response = await fetch(url, {
+      cache: "reload",
+      signal: AbortSignal.timeout(30000),
+    });
+    if (![429, 500, 502, 503, 504].includes(response.status)) return response;
+    const seconds = Number(response.headers.get("Retry-After"));
+    const pause = Math.max(2 ** (attempt + 1), Number.isFinite(seconds) ? Math.min(60, seconds) : 0);
+    nextDownload = Math.max(nextDownload, Date.now() + pause * 1000 + Math.random() * 500);
+    if (attempt >= 2) return response;
+    await response.body?.cancel().catch(() => undefined);
+  }
+}
+
 export async function synchronize() {
   if (syncing) {
     syncAgain = true;
@@ -260,7 +282,7 @@ export async function synchronize() {
           missing.push(summary.id);
       }
       if (missing.length) {
-        const articles = await fetchArticleBatch(missing);
+        const articles = await fetchArticleBatch(missing, valid);
         await locked(async () => {
           if (!valid()) return;
           const queue = (await read<Operation[]>(key("queue"))) ?? [];
@@ -387,10 +409,7 @@ export async function synchronize() {
             try {
               const resolved = new URL(candidate, location.origin);
               if (resolved.origin !== location.origin) continue;
-              const fetched = await fetch(resolved.href, {
-                cache: "reload",
-                signal: AbortSignal.timeout(30000),
-              });
+              const fetched = await fetchOfflineResource(resolved.href, valid);
               if (fetched.ok && fetched.status !== 206) {
                 resource = fetched;
                 break;
@@ -654,17 +673,15 @@ export async function rememberArticle(article: Article) {
   });
 }
 
-async function fetchArticleBatch(ids: string[]): Promise<Article[]> {
+async function fetchArticleBatch(ids: string[], valid: () => boolean): Promise<Article[]> {
   const query = new URLSearchParams(ids.map((id) => ["id", id]));
-  const response = await fetch(`/api/offline/articles?${query}`, {
-    signal: AbortSignal.timeout(30000),
-  });
+  const response = await fetchOfflineResource(`/api/offline/articles?${query}`, valid);
   if (!response.ok) {
-    if (ids.length > 1 && response.status >= 413) {
+    if (ids.length > 1 && [413, 414].includes(response.status)) {
       const middle = Math.ceil(ids.length / 2);
       return [
-        ...(await fetchArticleBatch(ids.slice(0, middle))),
-        ...(await fetchArticleBatch(ids.slice(middle))),
+        ...(await fetchArticleBatch(ids.slice(0, middle), valid)),
+        ...(await fetchArticleBatch(ids.slice(middle), valid)),
       ];
     }
     throw new Error("Article sync failed");
